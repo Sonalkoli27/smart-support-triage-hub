@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}Contact support{% endblock %}
+{% block body_class %}page-hero{% endblock %}
+{% block content %}
+<section class="inquiry-page">
+  <div class="container">
+    <div class="row g-4 g-xl-5 align-items-center">
+      <div class="col-lg-5 order-2 order-lg-1">
+        <div class="intro-panel">
+          <span class="intro-pill"><span class="intro-dot"></span> AI-POWERED TRIAGE</span>
+          <h1 class="intro-title">Tell us what you need. <span class="grad-text">We’ll route it instantly.</span></h1>
+          <p class="intro-copy">Every message is read by AI, categorised, rated for urgency and given a suggested reply, so the right person can respond faster.</p>
+          <div class="intro-points">
+            <div class="intro-point"><span class="point-check">1</span><span><strong>You write</strong><small>Name, contact and your message.</small></span></div>
+            <div class="intro-point"><span class="point-check">2</span><span><strong>AI triages</strong><small>Category, urgency, summary and a draft reply.</small></span></div>
+            <div class="intro-point"><span class="point-check">3</span><span><strong>Team follows up</strong><small>Tracked on the dashboard until resolved.</small></span></div>
+          </div>
+          <div class="sample-box">
+            <div class="sample-title">Quick test — try a sample message</div>
+            <div class="sample-chips" id="sample-chips">
+              <button type="button" class="chip" data-sample="sales">💼 Sales</button>
+              <button type="button" class="chip" data-sample="support">🛠 Outage</button>
+              <button type="button" class="chip" data-sample="billing">💳 Billing</button>
+              <button type="button" class="chip" data-sample="appointment">📅 Booking</button>
+              <button type="button" class="chip" data-sample="spam">🚫 Spam</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-7 order-1 order-lg-2">
+        <div class="form-card">
+          <div class="form-heading">
+            <span class="form-step">GET IN TOUCH</span>
+            <h2>Send us a message</h2>
+            <p>Fields marked <span class="req">*</span> are required. Provide an email or a phone number.</p>
+          </div>
+          <form id="inquiry-form" novalidate>
+            <div class="mb-3">
+              <label class="form-label" for="name">Full name <span class="req">*</span></label>
+              <input class="form-control" id="name" name="name" type="text" minlength="2" maxlength="120" autocomplete="name" placeholder="e.g. Priya Sharma" required aria-describedby="name-feedback">
+              <div class="invalid-feedback" id="name-feedback">Enter a name using letters, spaces, apostrophes, or hyphens.</div>
+            </div>
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label class="form-label" for="email">Email address <span class="req">*</span></label>
+                <input class="form-control" id="email" name="email" type="email" maxlength="254" autocomplete="email" placeholder="you@example.com" aria-describedby="email-feedback">
+                <div class="invalid-feedback" id="email-feedback">Enter a valid email address, or provide a phone number.</div>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label" for="phone">Phone number</label>
+                <input class="form-control" id="phone" name="phone" type="tel" maxlength="40" autocomplete="tel" placeholder="+91 98765 43210" aria-describedby="phone-feedback">
+                <div class="invalid-feedback" id="phone-feedback">Enter a valid phone with 7–15 digits, or provide an email address.</div>
+              </div>
+            </div>
+            <div class="mb-4">
+              <div class="d-flex justify-content-between align-items-center">
+                <label class="form-label" for="message">How can we help? <span class="req">*</span></label>
+                <span class="character-count" id="message-count">0 / 5000</span>
+              </div>
+              <textarea class="form-control message-input" id="message" name="message" rows="5" minlength="5" maxlength="5000" placeholder="Tell us a little more about what you need…" required aria-describedby="message-feedback"></textarea>
+              <div class="invalid-feedback" id="message-feedback">Please enter a message with at least 5 characters.</div>
+            </div>
+            <button class="btn btn-primary submit-button" id="submit-button" type="submit">
+              <span class="button-label">Send your message</span>
+              <span class="submit-arrow">→</span>
+              <span class="spinner-border spinner-border-sm d-none" aria-hidden="true"></span>
+            </button>
+          </form>
+          <div id="submit-result" class="mt-4" role="status" aria-live="polite"></div>
+          <div class="secure-note"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v2"/></svg> Your details are only used to respond to your inquiry.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/inquiry.js') }}" defer></script>{% endblock %}

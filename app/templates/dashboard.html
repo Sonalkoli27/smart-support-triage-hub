@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Admin dashboard{% endblock %}
+{% block body_class %}page-dashboard{% endblock %}
+{% block content %}
+<section class="dashboard-page">
+  <div class="container dashboard-wrap py-5">
+    <div class="dashboard-header">
+      <div>
+        <div class="dashboard-kicker"><span class="live-dot"></span> LIVE SUPPORT WORKSPACE</div>
+        <h1 class="dashboard-title">Inquiry inbox</h1>
+        <p class="dashboard-subtitle">A clear view of every conversation, from first message to resolution.</p>
+      </div>
+      <div class="dashboard-actions">
+        <a class="btn btn-outline-primary new-inquiry-button" href="/"><span aria-hidden="true">＋</span> New inquiry</a>
+        <button class="btn btn-primary refresh-button" id="refresh-button" type="button">
+          <span class="refresh-label">Refresh</span>
+          <span class="spinner-border spinner-border-sm d-none" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+    <div class="row g-3 summary-grid">
+      <div class="col-6 col-xl-3"><article class="metric-card metric-total" data-filter="" role="button" tabindex="0">
+        <div class="metric-top"><span class="metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 12h8M8 15h5"/></svg></span><span class="metric-note">ALL TIME</span></div>
+        <div class="metric-label">Total inquiries</div><strong id="total-count">—</strong>
+      </article></div>
+      <div class="col-6 col-xl-3"><article class="metric-card metric-new" data-filter="New" role="button" tabindex="0">
+        <div class="metric-top"><span class="metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/></svg></span><span class="metric-note">NEEDS ATTENTION</span></div>
+        <div class="metric-label">New inquiries</div><strong id="new-count">—</strong>
+      </article></div>
+      <div class="col-6 col-xl-3"><article class="metric-card metric-reviewed" data-filter="Reviewed" role="button" tabindex="0">
+        <div class="metric-top"><span class="metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg></span><span class="metric-note">IN PROGRESS</span></div>
+        <div class="metric-label">Reviewed</div><strong id="reviewed-count">—</strong>
+      </article></div>
+      <div class="col-6 col-xl-3"><article class="metric-card metric-resolved" data-filter="Resolved" role="button" tabindex="0">
+        <div class="metric-top"><span class="metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8"/><path d="m8.5 12 2.2 2.2 4.8-4.8"/></svg></span><span class="metric-note">COMPLETED</span></div>
+        <div class="metric-label">Resolved</div><strong id="resolved-count">—</strong>
+      </article></div>
+    </div>
+    <section class="inbox-card">
+      <div class="inbox-toolbar">
+        <div class="inbox-heading">
+          <div class="inbox-heading-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="5" width="17" height="14" rx="3"/><path d="m5 7 7 5 7-5"/></svg></div>
+          <div><h2>All inquiries</h2><p id="results-label">Loading inbox…</p></div>
+        </div>
+        <div class="filters">
+          <label class="search-control">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.5 15.5 4 4"/></svg>
+            <input class="form-control" id="search-filter" type="search" placeholder="Search inquiries…" aria-label="Search inquiries">
+          </label>
+          <select class="form-select" id="category-filter" aria-label="Filter by category">
+            <option value="">All categories</option><option>Sales</option><option>Support</option><option>Appointment</option><option>Billing</option><option>Spam</option><option>Needs Manual Review</option>
+          </select>
+          <select class="form-select" id="urgency-filter" aria-label="Filter by urgency"><option value="">All urgencies</option><option>High</option><option>Medium</option><option>Low</option></select>
+          <select class="form-select" id="status-filter" aria-label="Filter by status"><option value="">All statuses</option><option>New</option><option>Reviewed</option><option>Resolved</option></select>
+        </div>
+      </div>
+      <div class="table-responsive">
+        <table class="table align-middle mb-0">
+          <thead><tr><th>Customer</th><th>Inquiry</th><th>AI triage</th><th>Suggested reply</th><th>Status</th></tr></thead>
+          <tbody id="inquiry-rows"><tr><td colspan="5" class="text-center py-5 text-secondary">Loading inquiries…</td></tr></tbody>
+        </table>
+      </div>
+      <div class="inbox-footer"><span>Auto-refreshes every 20 seconds · click a row to expand it.</span><span id="last-updated">—</span></div>
+    </section>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/dashboard.js') }}" defer></script>{% endblock %}
